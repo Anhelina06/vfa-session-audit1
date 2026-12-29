@@ -1,0 +1,19 @@
+Імпорт у GitHub через Git для Windows
+
+1. Розпакуй ZIP. Потрібен Git для Windows. На GitHub створи порожній репозиторій vfa-session-audit без README, ліцензії та .gitignore. Для приватного репозиторію надай викладачеві доступ.
+2. У папці з файлом RGR-IP33.bundle відкрий PowerShell. У третьому рядку заміни YOUR_LOGIN на свій логін GitHub.
+
+git clone RGR-IP33.bundle vfa-session-audit
+cd vfa-session-audit
+git remote set-url origin https://github.com/YOUR_LOGIN/vfa-session-audit.git
+git push -u origin main
+
+3. Відкрий GitHub і перевір історію Commits. Не завантажуй сам ZIP або bundle через Upload files, бо історія тоді не імпортується.
+
+Для звіту
+Upstream — b6a4f97afd466e83e1f60781494252dec1c37039
+Посилання та контрольні суми початкових файлів — fb6ec7a164b9bb18d7f034b1170f782c47b0f4c9
+Виправлений код і архівні результати — d707dbf6c3bfd836f47042da37a41284cd383710
+
+Це коміти імпорту. Перший не містить коду початкового стану. У вступі та джерелах заміни шаблон URL і старі ідентифікатори на фактичні після публікації. Не називай ці коміти історією розробки.
+Документація й звірка назв тестів — 403d6ed59d9d3da6a9509f54c8c0a5bff2452e84

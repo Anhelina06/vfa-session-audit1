@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/work/vulnapp/secure
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 25 items
+
+tests/test_app.py::test_cookie_flags PASSED                              [  4%]
+tests/test_app.py::test_login_rotation PASSED                            [  8%]
+tests/test_app.py::test_logout_method_and_csrf PASSED                    [ 12%]
+tests/test_app.py::test_logout_revocation PASSED                         [ 16%]
+tests/test_app.py::test_profile_csrf PASSED                              [ 20%]
+tests/test_app.py::test_login_csrf PASSED                                [ 24%]
+tests/test_app.py::test_authorization PASSED                             [ 28%]
+tests/test_app.py::test_no_cache PASSED                                  [ 32%]
+tests/test_jwt_policy.py::test_issue_and_validate PASSED                 [ 36%]
+tests/test_jwt_policy.py::test_absolute_timeout_is_enforced_at_3600_seconds PASSED [ 40%]
+tests/test_jwt_policy.py::test_idle_timeout_is_enforced_at_900_seconds PASSED [ 44%]
+tests/test_jwt_policy.py::test_logout_revokes_only_selected_session PASSED [ 48%]
+tests/test_jwt_policy.py::test_missing_required_claim_is_rejected PASSED [ 52%]
+tests/test_jwt_policy.py::test_tampered_signature_is_rejected PASSED     [ 56%]
+tests/test_jwt_policy.py::test_wrong_audience_is_rejected PASSED         [ 60%]
+tests/test_jwt_policy.py::test_wrong_key_length_fails_closed PASSED      [ 64%]
+tests/test_security.py::test_random_tokens PASSED                        [ 68%]
+tests/test_security.py::test_only_digest_stored PASSED                   [ 72%]
+tests/test_security.py::test_rotation_invalidates_old PASSED             [ 76%]
+tests/test_security.py::test_logout_revokes PASSED                       [ 80%]
+tests/test_security.py::test_idle_expiry PASSED                          [ 84%]
+tests/test_security.py::test_absolute_expiry PASSED                      [ 88%]
+tests/test_security.py::test_csrf_bound_to_session PASSED                [ 92%]
+tests/test_security.py::test_unknown_token PASSED                        [ 96%]
+tests/test_security.py::test_password_not_written_to_stdout PASSED       [100%]
+
+============================== 25 passed in 3.57s ==============================

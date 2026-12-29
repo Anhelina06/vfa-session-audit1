@@ -13,3 +13,40 @@
 ## Походження
 
 Це нова історія імпорту з ZIP. Перший коміт фіксує посилання й контрольні суми, другий додає виправлений код та матеріали перевірок. Вихідний ZIP не містив історії Git. Коміти імпорту не засвідчують дату створення коду або проведення тестів. Пакет не містить скриптів атак, повних HTTP-журналів чи копії початкового застосунку.
+
+## Де перевірити виправлення
+
+Нумерація відповідає реєстру ризиків РГР. У таблиці наведено вибрані тести. Усі 25 назв можна звірити з [архівним журналом](evidence/tests/pytest_fixed.txt).
+
+| ID | Зміна | Тест у вихідному коді |
+|---|---|---|
+| V-01 | [Завантаження ключа](secure/app.py#L35) та [перевірка довжини](secure/jwt_policy.py#L35) | [test_wrong_key_length_fails_closed](secure/tests/test_jwt_policy.py#L86) |
+| V-02 | [Перевірка JWT](secure/jwt_policy.py#L59) | [test_tampered_signature_is_rejected](secure/tests/test_jwt_policy.py#L66) та [test_wrong_audience_is_rejected](secure/tests/test_jwt_policy.py#L76) |
+| V-03 | [Вихід](secure/app.py#L154) і [відкликання сеансу](secure/session_registry.py#L73) | [test_logout_revokes_only_selected_session](secure/tests/test_jwt_policy.py#L47) |
+| V-04 | [Перевірка строку дії сесії](secure/session_registry.py#L48) | [Абсолютний строк 3600 с і простій 900 с](secure/tests/test_jwt_policy.py#L27-L46) |
+| V-05 | [Обробник входу](secure/app.py#L112) | [test_password_not_written_to_stdout](secure/tests/test_security.py#L73) перевіряє stdout, stderr та записи журналу в межах одного тестового виклику. |
+
+Маршрут [POST /profile](secure/app.py#L164-L176) реалізовано у виправленій версії для зміни пароля. До нього належить [test_profile_csrf](secure/tests/test_app.py#L38). Це додаткова функція виправленої збірки. Вона не входить до п’яти знахідок початкової версії.
+
+## Як звірити журнал
+
+З кореня репозиторію виконайте `python check_log.py`. Скрипт зіставляє назви функцій у трьох файлах з ідентифікаторами рядків PASSED. [Збережений результат](evidence/check_log.txt) показує 25 збігів. Збіг назв не встановлює, з якого коміту було запущено тести.
+
+## Як повторити модульні тести виправленої версії
+
+Для Windows і PowerShell із Python 3.13 виконайте з кореня репозиторію такі команди. Середовище .venv створюється окремо від коду. Новий журнал зберігається окремо від архівного.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r secure/requirements-dev.txt
+git rev-parse HEAD | Out-File -Encoding utf8 local-revision.txt
+.\.venv\Scripts\python.exe -m pytest -v secure/tests 2>&1 | Tee-Object -FilePath local-pytest.txt
+```
+
+У [конфігурації тестів](secure/tests/conftest.py) застосунок використовує базу в пам’яті й тестовий клієнт Flask. Такий запуск не підтверджує розгортання початкового застосунку на мережевому стенді.
+
+## Межі висновків
+
+В [архівному звіті SCA](evidence/tools_after/sca_fixed.txt) для трьох перелічених залежностей застосунку зазначено 0 повідомлень, а для pytest у тестовому середовищі — 2. Ці числа стосуються збереженого звіту. Перелік прямих залежностей не охоплює автоматично всі транзитивні пакети.
+
+Джерело результатів HTTP — два окремі журнали з вихідного ZIP. У цьому репозиторії є лише їхні підсумки й контрольні суми. Самостійне виконання практичної частини потрібно підтверджувати окремо.

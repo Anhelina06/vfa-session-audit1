@@ -8,3 +8,6 @@ __pycache__/
 *.sqlite*
 .pytest_cache/
 .DS_Store
+
+local-pytest.txt
+local-revision.txt

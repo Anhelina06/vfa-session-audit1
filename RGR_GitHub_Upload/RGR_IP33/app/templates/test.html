@@ -1,0 +1,7 @@
+{% extends "layout.html" %}
+{% block body %}
+<h1>Перегляд .docx</h1>
+<form action="/xxe_uploader" method="post" enctype="multipart/form-data">
+<label>Документ <input type="file" required name="file" accept=".docx"></label>
+<button>Переглянути</button></form><p><a href="/">На головну</a></p>
+{% endblock %}

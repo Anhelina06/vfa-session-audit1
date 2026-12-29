@@ -1,0 +1,12 @@
+services:
+  report:
+    build: .
+    network_mode: none
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - data:/srv/report/instance
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  data:

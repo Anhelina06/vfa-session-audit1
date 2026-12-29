@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% block body %}
+<h1>Керування сесіями</h1>
+<p>Локальна навчальна редакція. Варіант 4.</p>
+<table><thead><tr><th>Метод</th><th>Маршрут</th></tr></thead><tbody>
+{% for url, endpoint, methods in urls %}
+<tr><td>{{methods}}</td><td>
+{% if "GET" in methods %}<a href="{{url}}">{{url}}</a>{% else %}{{url}}{% endif %}
+</td></tr>{% endfor %}
+<tr><td>GET</td><td>/get/&lt;cust_id&gt;</td></tr></tbody></table>
+{% endblock %}

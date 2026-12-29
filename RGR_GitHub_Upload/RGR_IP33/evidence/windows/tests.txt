@@ -1,0 +1,61 @@
+.........fixture=5, t=299 status=429, t=300 status=200
+.Active session: t=3599 status=200, t=3600 status=401
+..original=11 preserved=11 current=13
+.......t=3599 VALID
+t=3600 ExpiredSignatureError
+t=3601 ExpiredSignatureError
+.idle=900 OK, separate session idle=901 DENIED
+.............................stdout, stderr, app log: password, JWT and CSRF absent. Login event present.
+.
+=========================== short test summary info ===========================
+PASSED tests/test_app.py::test_cookie_flags
+PASSED tests/test_app.py::test_login_rotation
+PASSED tests/test_app.py::test_logout_method_and_csrf
+PASSED tests/test_app.py::test_logout_revocation
+PASSED tests/test_app.py::test_profile_csrf
+PASSED tests/test_app.py::test_login_csrf
+PASSED tests/test_app.py::test_authorization
+PASSED tests/test_app.py::test_no_cache
+PASSED tests/test_features.py::test_algorithm_guard_rejects_none
+PASSED tests/test_features.py::test_limited_login_and_window_reset
+PASSED tests/test_features.py::test_expiry_at_application_level
+PASSED tests/test_features.py::test_persistent_account_change
+PASSED tests/test_features.py::test_existing_routes_preserved
+PASSED tests/test_features.py::test_yaml_document
+PASSED tests/test_features.py::test_docx_document
+PASSED tests/test_features.py::test_card_fields_and_search
+PASSED tests/test_features.py::test_missing_customer
+PASSED tests/test_features.py::test_non_admin_search_denied
+PASSED tests/test_jwt_policy.py::test_issue_and_validate
+PASSED tests/test_jwt_policy.py::test_absolute_timeout_is_enforced_at_3600_seconds
+PASSED tests/test_jwt_policy.py::test_idle_timeout_is_enforced_at_900_seconds
+PASSED tests/test_jwt_policy.py::test_logout_revokes_only_selected_session
+PASSED tests/test_jwt_policy.py::test_required_claim_configuration
+PASSED tests/test_jwt_policy.py::test_tampered_signature_is_rejected
+PASSED tests/test_jwt_policy.py::test_wrong_audience_is_rejected
+PASSED tests/test_jwt_policy.py::test_wrong_key_length_fails_closed
+PASSED tests/test_more.py::test_registered_account_persists
+PASSED tests/test_more.py::test_no_second_admin
+PASSED tests/test_more.py::test_upload_requires_file
+PASSED tests/test_more.py::test_missing_registration_information
+PASSED tests/test_more.py::test_profile_requires_distinct_password
+PASSED tests/test_more.py::test_generic_login_error_and_counter
+PASSED tests/test_revision.py::test_no_key_configuration
+PASSED tests/test_revision.py::test_no_key_file
+PASSED tests/test_revision.py::test_short_file
+PASSED tests/test_revision.py::test_admin_access_only
+PASSED tests/test_revision.py::test_password_requires_current
+PASSED tests/test_revision.py::test_password_change_ends_all_own_sessions
+PASSED tests/test_revision.py::test_none_excluded_by_algorithm_policy
+PASSED tests/test_revision.py::test_registry_contents
+PASSED tests/test_revision.py::test_throttle_state_without_login_requests
+PASSED tests/test_security.py::test_random_tokens
+PASSED tests/test_security.py::test_only_digest_stored
+PASSED tests/test_security.py::test_rotation_invalidates_old
+PASSED tests/test_security.py::test_logout_revokes
+PASSED tests/test_security.py::test_idle_expiry
+PASSED tests/test_security.py::test_absolute_expiry
+PASSED tests/test_security.py::test_csrf_bound_to_session
+PASSED tests/test_security.py::test_unknown_token
+PASSED tests/test_security.py::test_password_not_written_to_stdout
+50 passed in 38.90s

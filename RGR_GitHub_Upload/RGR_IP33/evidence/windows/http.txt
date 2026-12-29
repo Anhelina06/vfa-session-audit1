@@ -1,0 +1,30 @@
+Local server ready on 127.0.0.1:13818
+GET / 200 OK bytes 1032 cache no-store
+.Local server ready on 127.0.0.1:13820
+GET /xxe 200 OK bytes 441 cache no-store
+GET /xxe_uploader 200 OK bytes 441 cache no-store
+GET /yaml 200 OK bytes 440 cache no-store
+.Local server ready on 127.0.0.1:13824
+POST /register/user 200 OK bytes 17 cache no-store
+.Local server ready on 127.0.0.1:13826
+POST /login 200 OK bytes 97 cache no-store
+.Local server ready on 127.0.0.1:13828
+POST /login 200 OK bytes 97 cache no-store
+GET /get/1 200 OK bytes 127 cache no-store
+POST /fetch/customer 200 OK bytes 127 cache no-store
+.Local server ready on 127.0.0.1:13832
+POST /login 200 OK bytes 97 cache no-store
+POST /search 200 OK bytes 59 cache no-store
+.Local server ready on 127.0.0.1:13835
+POST /login 200 OK bytes 97 cache no-store
+POST /logout 200 OK bytes 19 cache no-store
+.
+=========================== short test summary info ===========================
+PASSED tests/test_regression_http.py::test_home
+PASSED tests/test_regression_http.py::test_forms
+PASSED tests/test_regression_http.py::test_register
+PASSED tests/test_regression_http.py::test_login
+PASSED tests/test_regression_http.py::test_two_customer_views
+PASSED tests/test_regression_http.py::test_search
+PASSED tests/test_regression_http.py::test_logout
+7 passed in 5.23s

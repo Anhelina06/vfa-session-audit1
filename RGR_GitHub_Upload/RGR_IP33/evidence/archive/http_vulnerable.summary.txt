@@ -1,0 +1,11 @@
+Extract from pytest_regression_vulnerable.txt (archive). Details and data removed.
+platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.6.0 -- /usr/local/bin/python3
+collecting ... collected 7 items
+tests/test_regression_http.py::test_v01_forged_token_with_leaked_secret_is_rejected FAILED [ 14%]
+tests/test_regression_http.py::test_v02_alg_none_token_is_rejected FAILED [ 28%]
+tests/test_regression_http.py::test_v02_wrong_key_token_is_rejected FAILED [ 42%]
+tests/test_regression_http.py::test_v02_expired_token_is_rejected FAILED [ 57%]
+tests/test_regression_http.py::test_bruteforce_is_throttled FAILED       [ 71%]
+tests/test_regression_http.py::test_v04_absolute_lifetime_is_one_hour FAILED [ 85%]
+tests/test_regression_http.py::test_v03_logout_endpoint_exists_and_revokes FAILED [100%]
+======================== 7 failed, 3 warnings in 0.20s =========================

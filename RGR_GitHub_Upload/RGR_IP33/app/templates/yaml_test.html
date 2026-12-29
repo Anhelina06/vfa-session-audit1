@@ -1,0 +1,7 @@
+{% extends "layout.html" %}
+{% block body %}
+<h1>Перегляд .yaml</h1>
+<form action="/yaml_hammer" method="post" enctype="multipart/form-data">
+<label>Документ <input type="file" required name="file" accept=".yaml"></label>
+<button>Переглянути</button></form><p><a href="/">На головну</a></p>
+{% endblock %}

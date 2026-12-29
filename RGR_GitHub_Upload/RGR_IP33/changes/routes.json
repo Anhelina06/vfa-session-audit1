@@ -1,0 +1,80 @@
+{
+  "original": {
+    "/": [
+      "GET"
+    ],
+    "/register/user": [
+      "POST"
+    ],
+    "/register/customer": [
+      "POST"
+    ],
+    "/login": [
+      "POST"
+    ],
+    "/fetch/customer": [
+      "POST"
+    ],
+    "/get/<cust_id>": [
+      "GET"
+    ],
+    "/search": [
+      "POST"
+    ],
+    "/xxe": [
+      "GET"
+    ],
+    "/xxe_uploader": [
+      "GET",
+      "POST"
+    ],
+    "/yaml": [
+      "GET"
+    ],
+    "/yaml_hammer": [
+      "POST"
+    ]
+  },
+  "updated": {
+    "/": [
+      "GET"
+    ],
+    "/register/user": [
+      "POST"
+    ],
+    "/register/customer": [
+      "POST"
+    ],
+    "/login": [
+      "POST"
+    ],
+    "/fetch/customer": [
+      "POST"
+    ],
+    "/get/<cust_id>": [
+      "GET"
+    ],
+    "/search": [
+      "POST"
+    ],
+    "/xxe": [
+      "GET"
+    ],
+    "/xxe_uploader": [
+      "GET",
+      "POST"
+    ],
+    "/yaml": [
+      "GET"
+    ],
+    "/yaml_hammer": [
+      "POST"
+    ],
+    "/logout": [
+      "POST"
+    ],
+    "/profile": [
+      "POST"
+    ]
+  }
+}

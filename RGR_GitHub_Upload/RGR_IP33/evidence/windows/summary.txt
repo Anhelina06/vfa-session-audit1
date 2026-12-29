@@ -1,0 +1,15 @@
+RGR IP-33 | corrected application only | local execution
+Start UTC: 2026-12-29T16:13:59+00:00
+Platform: Windows 10 | Python 3.11.9
+Code revision for checked source subset: ce2d1d4fe5a821522a7c5da5c2660a70aea6be60
+No original application, attacks or Docker deployment in this run.
+[1/5] Verified 23 fixed-version files.
+[2/5] Creating an isolated environment and installing packages. Please wait.
+[3/5] Running checks for the corrected application.
+Application tests: 50 passed
+[4/5] Running functional HTTP checks on 127.0.0.1.
+Local HTTP tests: 7 passed
+Total: 57 passed
+End UTC: 2026-12-29T16:15:55+00:00
+Elapsed seconds: 116.8
+[5/5] Test run complete.

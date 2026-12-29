@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==8.4.2
+freezegun==1.5.5
+coverage==7.18.1

@@ -1,0 +1,27 @@
+UTC 2026-12-29T15:39:28.513305+00:00
+Python 3.12.16 Linux x86_64
+Flask 3.1.3
+Werkzeug 3.1.9
+Flask-SQLAlchemy 3.1.1
+SQLAlchemy 2.0.48
+PyJWT 2.15.1
+PyYAML 6.0.3
+defusedxml 0.7.1
+freezegun 1.5.5
+pytest 8.4.2
+Створено локальну базу і п’ять навчальних карток.
+Fresh SQLite database initialized and reopened: 1 account, 5 cards
+GET /
+POST /fetch/customer
+GET /get/<cust_id>
+POST /login
+POST /logout
+POST /profile
+POST /register/customer
+POST /register/user
+POST /search
+GET /xxe
+GET,POST /xxe_uploader
+GET /yaml
+POST /yaml_hammer
+OK: init, key-file generation and database reopen
